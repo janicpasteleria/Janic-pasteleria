@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Janic · Peruvian desserts, made by hand in Greenville</title>
+  <meta name="description" content="Janic is a small kitchen in Greenville keeping Peruvian family recipes alive — alfajores, suspiro limeño, mazamorra morada — baked in small batches and delivered the same week.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Playfair+Display:ital@0;1&family=Public+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="logo">Janic</a>
+
+      <div class="lang-toggle">
+        <button data-lang="en" aria-current="true">EN</button>
+        <span>/</span>
+        <button data-lang="es" aria-current="false">ES</button>
+      </div>
+
+      <nav class="main-nav">
+        <a href="#home" data-i18n="nav.home">Home</a>
+        <a href="#purpose" data-i18n="nav.purpose">Our Purpose</a>
+        <a href="#menu" data-i18n="nav.menu">Menu</a>
+      </nav>
+
+      <button class="cart-toggle" id="cartToggle" aria-label="Cart">
+        <span id="cartToggleIcon"></span>
+        <span class="cart-count" id="cartCount" hidden>0</span>
+      </button>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span id="navToggleIcon"></span>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav">
+      <a href="#home" data-i18n="nav.home">Home</a>
+      <a href="#purpose" data-i18n="nav.purpose">Our Purpose</a>
+      <a href="#menu" data-i18n="nav.menu">Menu</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero ------------------------------------------------------------ -->
+    <section id="home" class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="hero.eyebrow">Peruvian desserts · hecho en casa</p>
+          <h1 data-i18n="hero.title">Dulces peruanos, made slowly and by hand.</h1>
+          <p class="lead" data-i18n="hero.body">
+            Janic is a small kitchen keeping family recipes alive — alfajores, suspiro limeño, mazamorra morada —
+            baked in small batches and delivered the same week.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-solid" data-i18n="hero.ctaPrimary">Get in touch</a>
+            <a href="#menu" class="btn btn-outline" data-i18n="hero.ctaSecondary">See the menu</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img class="hero-photo" src="assets/hero-ingredients.webp" alt="Cacao beans, almonds and fresh mint">
+        </div>
+      </div>
+    </section>
+
+    <!-- Purpose ----------------------------------------------------------- -->
+    <section id="purpose" class="purpose">
+      <div class="container">
+        <p class="eyebrow" data-i18n="purpose.eyebrow">Our purpose</p>
+        <h2 data-i18n="purpose.title">Three reasons this kitchen exists.</h2>
+
+        <div class="purpose-grid">
+          <article class="purpose-card">
+            <span class="num">01</span>
+            <h3 data-i18n="purpose.card1Title">Recipes, kept</h3>
+            <p data-i18n="purpose.card1Body">Written by hand in one family notebook, made the same way today.</p>
+          </article>
+          <article class="purpose-card">
+            <span class="num">02</span>
+            <h3 data-i18n="purpose.card2Title">Easy to love</h3>
+            <p data-i18n="purpose.card2Body">Familiar portions and plain language — no need to know the tradition first.</p>
+          </article>
+          <article class="purpose-card">
+            <span class="num">03</span>
+            <h3 data-i18n="purpose.card3Title">Honest things</h3>
+            <p data-i18n="purpose.card3Body">Whole milk, real purple corn, no shortcuts and nothing we cannot name.</p>
+          </article>
+        </div>
+
+        <a href="#contact" class="story-link" data-i18n="purpose.link">Read our story →</a>
+      </div>
+    </section>
+
+    <!-- Menu -------------------------------------------------------------- -->
+    <section id="menu" class="menu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="menu.eyebrow">The menu</p>
+            <h2 data-i18n="menu.title">Five things, done properly.</h2>
+          </div>
+          <button class="btn btn-pill" data-i18n="menu.fullMenu">Full menu</button>
+        </div>
+
+        <div class="carousel">
+          <button class="carousel-arrow prev" aria-label="Previous">‹</button>
+          <div class="carousel-track" id="menuTrack"></div>
+          <button class="carousel-arrow next" aria-label="Next">›</button>
+        </div>
+        <div class="carousel-dots" id="menuDots"></div>
+      </div>
+    </section>
+
+    <!-- Reviews ------------------------------------------------------------ -->
+    <section class="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="reviews.eyebrow">Reviews</p>
+            <h2 data-i18n="reviews.title">What neighbors say.</h2>
+          </div>
+          <div class="reviews-rating">
+            <span class="score">4.9</span>
+            <div class="of5" data-i18n="reviews.of5">out of 5</div>
+            <div class="orders" data-i18n="reviews.orders">· 128 orders in Greenville</div>
+          </div>
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Contact ------------------------------------------------------------ -->
+    <section id="contact" class="contact">
+      <div class="container contact-inner">
+        <div class="contact-copy">
+          <p class="eyebrow" data-i18n="contact.eyebrow">Connect</p>
+          <h2 data-i18n="contact.title">Ordering for something special?</h2>
+          <p class="lead" data-i18n="contact.body">
+            Birthdays, gifts, big trays for the office. Tell us what you need and we'll write back within a day.
+          </p>
+          <div class="contact-list">
+            <div><span data-i18n="contact.whatsappLabel">WhatsApp</span> · <a href="https://wa.me/18644203336" target="_blank" rel="noopener">+1 864 420 3336</a></div>
+            <div><a href="mailto:janic.pasteleria@gmail.com">janic.pasteleria@gmail.com</a></div>
+            <div><a href="https://instagram.com/janicpasteleria" target="_blank" rel="noopener">@janicpasteleria</a></div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <input type="text" id="contactName" data-i18n-placeholder="contact.form.name" placeholder="Your name" required>
+          <input type="email" id="contactEmail" data-i18n-placeholder="contact.form.email" placeholder="Email">
+          <textarea id="contactMessage" data-i18n-placeholder="contact.form.message" placeholder="What are you dreaming of?" required></textarea>
+          <button type="submit" class="btn btn-solid btn-block" data-i18n="contact.form.submit">Send message</button>
+          <p class="form-note" data-i18n="contact.form.note">Sent straight to us on WhatsApp.</p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="logo">Janic</a>
+          <p data-i18n="footer.tagline">Small-batch Peruvian desserts, baked in Greenville and delivered by hand.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.explore">Explore</h4>
+          <ul>
+            <li><a href="#home" data-i18n="nav.home">Home</a></li>
+            <li><a href="#purpose" data-i18n="nav.purpose">Our Purpose</a></li>
+            <li><a href="#menu" data-i18n="nav.menu">Menu</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.sayHola">Say hola</h4>
+          <ul>
+            <li><a href="https://wa.me/18644203336" target="_blank" rel="noopener">+1 864 420 3336</a></li>
+            <li><a href="mailto:janic.pasteleria@gmail.com">janic.pasteleria@gmail.com</a></li>
+            <li><a href="https://instagram.com/janicpasteleria" target="_blank" rel="noopener">@janicpasteleria</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom" data-i18n="footer.copyright">© 2026 Janic · Hecho con cariño</div>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Cart">
+    <div class="cart-header">
+      <h3 data-i18n="cart.title">Your order</h3>
+      <button id="cartClose" aria-label="Close">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-subtotal">
+        <span data-i18n="cart.subtotal">Subtotal</span>
+        <span id="cartSubtotal">$0.00</span>
+      </div>
+      <button class="btn btn-solid btn-block" id="cartCheckout" data-i18n="cart.checkout">Continue on WhatsApp</button>
+    </div>
+  </aside>
+
+  <!-- Product modal -->
+  <div class="product-modal" id="productModal">
+    <div class="product-modal-inner">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div class="modal-photo" id="modalPhoto"></div>
+      <div class="modal-body">
+        <p class="eyebrow" data-i18n="modal.details">Product details</p>
+        <h3 id="modalName"></h3>
+        <p class="desc" id="modalDesc"></p>
+        <div class="qty-row">
+          <div class="qty-stepper">
+            <button id="qtyMinus" aria-label="Decrease">−</button>
+            <span id="qtyValue">1</span>
+            <button id="qtyPlus" aria-label="Increase">+</button>
+          </div>
+          <span class="modal-price" id="modalPrice">$0.00</span>
+        </div>
+        <button class="btn btn-solid btn-block" id="modalAddToCart" data-i18n="modal.addToCart">Add to cart</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
