@@ -25,6 +25,7 @@
     {
       id: "alfajores",
       price: 28,
+      image: "./assets/Alfajores1.jpeg" ,
       name: { en: "Alfajores", es: "Alfajores" },
       desc: {
         en: "Butter shortbread, manjar blanco, a snowfall of sugar.",
@@ -288,8 +289,9 @@
       card.className = "product-card";
       card.innerHTML =
         '<div class="product-photo" data-open-modal="' + p.id + '">' +
-          PHOTO_ICON +
-          "<span>" + p.photoCaption[state.lang] + "</span>" +
+          (p.image
+            ? '<img src="' + p.image + '" alt="' + p.name[state.lang] + '" style="width:100%;height:100%;object-fit:cover;">'
+            : PHOTO_ICON + "<span>" + p.photoCaption[state.lang] + "</span>") +
         "</div>" +
         '<div class="product-body">' +
           '<h3 data-open-modal="' + p.id + '">' + p.name[state.lang] + "</h3>" +
