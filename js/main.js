@@ -7,6 +7,7 @@
 
   var WHATSAPP_NUMBER = "18644203336"; // +1 864 420 3336
   var CONTACT_EMAIL = "janic.pasteleria@gmail.com";
+  var SITE_URL = "https://janic-pasteleria.pages.dev/";
 
   var PHOTO_ICON =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5-9 9"/></svg>';
@@ -25,7 +26,11 @@
     {
       id: "alfajores",
       price: 28,
-      image: "./assets/Alfajores1.jpeg" ,
+      images: [
+        "./assets/Alfajores1.jpeg",
+        "./assets/Alfajores2.jpeg",
+        "./assets/Alfajores3.jpeg"
+      ],
       name: { en: "Alfajores", es: "Alfajores" },
       desc: {
         en: "Butter shortbread, manjar blanco, a snowfall of sugar.",
@@ -39,6 +44,11 @@
     {
       id: "torta-chocolate",
       price: 75,
+      images: [
+        "./assets/Cake1.jpeg",
+        "./assets/Cake2.jpeg",
+        "./assets/Cake3.jpeg"
+      ],
       name: { en: "Torta de Chocolate", es: "Torta de Chocolate" },
       desc: {
         en: "Dark, damp chocolate cake with a thin fudge glaze.",
@@ -52,6 +62,11 @@
     {
       id: "suspiro-limeno",
       price: 18,
+      images: [
+        "./assets/Suspiro1.jpg",
+        "./assets/Suspiro2.jpg",
+        "./assets/Suspiro3.jpg"
+      ],
       name: { en: "Suspiro Limeño", es: "Suspiro Limeño" },
       desc: {
         en: "Caramel custard under a cloud of port meringue.",
@@ -65,6 +80,11 @@
     {
       id: "empanadas-dulces",
       price: 32,
+      images: [
+        "./assets/Empanadas1.jpg",
+        "./assets/Empanadas2.jpg",
+        "./assets/Empanadas3.jpg"
+      ],
       name: { en: "Empanadas Dulces", es: "Empanadas Dulces" },
       desc: {
         en: "Flaky pastry, warm fruit and manjar filling.",
@@ -78,6 +98,10 @@
     {
       id: "mazamorra-morada",
       price: 15,
+      images: [
+        "./assets/Mazamorra1.jpg",
+        "./assets/Mazamorra2.jpeg"
+      ],
       name: { en: "Mazamorra Morada", es: "Mazamorra Morada" },
       desc: {
         en: "Purple corn, dried fruit, clove and lime.",
@@ -126,6 +150,16 @@
 
   var I18N = {
     en: {
+      "meta.title": "Janic · Peruvian desserts, made by hand in Greenville",
+      "meta.description": "Janic is a small kitchen in Greenville keeping Peruvian family recipes alive — alfajores, suspiro limeño, mazamorra morada — baked in small batches and delivered the same week.",
+      "aria.cart": "Cart",
+      "aria.menu": "Menu",
+      "aria.prev": "Previous",
+      "aria.next": "Next",
+      "aria.close": "Close",
+      "aria.decrease": "Decrease",
+      "aria.increase": "Increase",
+      "banner.text": "Baked weekly in Greenville · Order via WhatsApp",
       "nav.home": "Home",
       "nav.purpose": "Our Purpose",
       "nav.menu": "Menu",
@@ -144,7 +178,7 @@
       "purpose.card3Body": "Whole milk, real purple corn, no shortcuts and nothing we cannot name.",
       "purpose.link": "Read our story →",
       "menu.eyebrow": "The menu",
-      "menu.title": "Five things, done properly.",
+      "menu.title": "House favorites",
       "menu.fullMenu": "Full menu",
       "menu.addToCart": "Add to cart",
       "reviews.eyebrow": "Reviews",
@@ -156,10 +190,9 @@
       "contact.body": "Birthdays, gifts, big trays for the office. Tell us what you need and we'll write back within a day.",
       "contact.whatsappLabel": "WhatsApp",
       "contact.form.name": "Your name",
-      "contact.form.email": "Email",
       "contact.form.message": "What are you dreaming of?",
       "contact.form.submit": "Send message",
-      "contact.form.note": "Sent straight to us on WhatsApp.",
+      "contact.form.note": "Opens WhatsApp with your message ready to send.",
       "footer.tagline": "Small-batch Peruvian desserts, baked in Greenville and delivered by hand.",
       "footer.explore": "Explore",
       "footer.sayHola": "Say hola",
@@ -168,11 +201,22 @@
       "cart.empty": "Your cart is empty. Add something sweet from the menu.",
       "cart.subtotal": "Subtotal",
       "cart.checkout": "Continue on WhatsApp",
+      "cart.note": "Payment and availability are confirmed via chat.",
       "cart.remove": "Remove",
       "modal.details": "Product details",
       "modal.addToCart": "Add to cart"
     },
     es: {
+      "meta.title": "Janic · Postres peruanos hechos a mano en Greenville",
+      "meta.description": "Janic es una cocina pequeña en Greenville que mantiene vivas las recetas de familia — alfajores, suspiro limeño, mazamorra morada — horneados en lotes pequeños y entregados la misma semana.",
+      "aria.cart": "Carrito",
+      "aria.menu": "Menú",
+      "aria.prev": "Anterior",
+      "aria.next": "Siguiente",
+      "aria.close": "Cerrar",
+      "aria.decrease": "Disminuir",
+      "aria.increase": "Aumentar",
+      "banner.text": "Horneado cada semana en Greenville · Pide por WhatsApp",
       "nav.home": "Inicio",
       "nav.purpose": "Nuestro Propósito",
       "nav.menu": "Carta",
@@ -191,7 +235,7 @@
       "purpose.card3Body": "Leche entera, maíz morado de verdad, sin atajos y nada que no podamos nombrar.",
       "purpose.link": "Lee nuestra historia →",
       "menu.eyebrow": "La carta",
-      "menu.title": "Cinco cosas, hechas bien.",
+      "menu.title": "Favoritos de la casa",
       "menu.fullMenu": "Carta completa",
       "menu.addToCart": "Agregar al carrito",
       "reviews.eyebrow": "Reseñas",
@@ -203,10 +247,9 @@
       "contact.body": "Cumpleaños, regalos, bandejas grandes para la oficina. Cuéntanos qué necesitas y te respondemos en un día.",
       "contact.whatsappLabel": "WhatsApp",
       "contact.form.name": "Tu nombre",
-      "contact.form.email": "Correo",
       "contact.form.message": "¿Qué se te antoja?",
       "contact.form.submit": "Enviar mensaje",
-      "contact.form.note": "Se envía directo a nuestro WhatsApp.",
+      "contact.form.note": "Abre WhatsApp con tu mensaje listo para enviar.",
       "footer.tagline": "Postres peruanos en lotes pequeños, horneados en Greenville y entregados a mano.",
       "footer.explore": "Explorar",
       "footer.sayHola": "Di hola",
@@ -215,6 +258,7 @@
       "cart.empty": "Tu carrito está vacío. Agrega algo dulce de la carta.",
       "cart.subtotal": "Subtotal",
       "cart.checkout": "Continuar por WhatsApp",
+      "cart.note": "El pago y la disponibilidad se confirman por chat.",
       "cart.remove": "Quitar",
       "modal.details": "Detalles del producto",
       "modal.addToCart": "Agregar al carrito"
@@ -249,17 +293,29 @@
     return null;
   }
 
+  function productImages(p) {
+    if (p.images && p.images.length) return p.images;
+    if (p.image) return [p.image];
+    return [];
+  }
+
   /* ------------------------------------------------------------------ */
   /* i18n rendering                                                       */
   /* ------------------------------------------------------------------ */
 
   function applyTranslations() {
     document.documentElement.lang = state.lang;
+    document.title = t("meta.title");
+    var metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", t("meta.description"));
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       el.textContent = t(el.getAttribute("data-i18n"));
     });
     document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
       el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
+    });
+    document.querySelectorAll("[data-i18n-aria-label]").forEach(function (el) {
+      el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria-label")));
     });
     document.querySelectorAll(".lang-toggle button").forEach(function (btn) {
       btn.setAttribute("aria-current", btn.getAttribute("data-lang") === state.lang ? "true" : "false");
@@ -267,6 +323,13 @@
     renderProducts();
     renderReviews();
     renderCart();
+    if (typeof modal !== "undefined" && modal && modal.classList.contains("is-open") && modalState.productId) {
+      var openProduct = productById(modalState.productId);
+      if (openProduct) {
+        modalName.textContent = openProduct.name[state.lang];
+        modalDesc.textContent = openProduct.desc[state.lang];
+      }
+    }
   }
 
   function setLang(lang) {
@@ -281,27 +344,56 @@
 
   var track = document.getElementById("menuTrack");
   var dotsWrap = document.getElementById("menuDots");
+  var cardTimers = [];
+
+  function clearCardTimers() {
+    cardTimers.forEach(function (id) {
+      window.clearInterval(id);
+    });
+    cardTimers = [];
+  }
 
   function renderProducts() {
+    clearCardTimers();
     track.innerHTML = "";
     PRODUCTS.forEach(function (p) {
+      var imgs = productImages(p);
+      var mediaHtml = imgs.length
+        ? imgs.map(function (src, i) {
+            return '<img src="' + src + '" alt="' + p.name[state.lang] + '"' + (i === 0 ? ' class="is-active"' : "") + ">";
+          }).join("")
+        : PHOTO_ICON + "<span>" + p.photoCaption[state.lang] + "</span>";
       var card = document.createElement("article");
       card.className = "product-card";
       card.innerHTML =
-        '<div class="product-photo" data-open-modal="' + p.id + '">' +
-          (p.image
-            ? '<img src="' + p.image + '" alt="' + p.name[state.lang] + '" style="width:100%;height:100%;object-fit:cover;">'
-            : PHOTO_ICON + "<span>" + p.photoCaption[state.lang] + "</span>") +
+        '<div class="product-photo' + (imgs.length ? " has-image" : "") + '" data-open-modal="' + p.id + '">' +
+          mediaHtml +
         "</div>" +
         '<div class="product-body">' +
           '<h3 data-open-modal="' + p.id + '">' + p.name[state.lang] + "</h3>" +
           "<p>" + p.desc[state.lang] + "</p>" +
           '<div class="product-footer">' +
             '<span class="product-price">' + fmtPrice(p.price) + "</span>" +
-            '<button class="btn btn-solid btn-sm" data-add-to-cart="' + p.id + '">' + t("menu.addToCart") + "</button>" +
+            '<button type="button" class="btn-add-compact" data-add-to-cart="' + p.id + '" aria-label="' + t("menu.addToCart") + '" title="' + t("menu.addToCart") + '">+</button>' +
           "</div>" +
         "</div>";
       track.appendChild(card);
+
+      if (imgs.length >= 2) {
+        var slides = card.querySelectorAll(".product-photo img");
+        var current = 0;
+        var paused = false;
+
+        card.addEventListener("mouseenter", function () { paused = true; });
+        card.addEventListener("mouseleave", function () { paused = false; });
+
+        cardTimers.push(window.setInterval(function () {
+          if (paused) return;
+          slides[current].classList.remove("is-active");
+          current = (current + 1) % slides.length;
+          slides[current].classList.add("is-active");
+        }, 3500));
+      }
     });
     buildDots();
   }
@@ -343,11 +435,15 @@
     window.requestAnimationFrame(updateActiveDot);
   });
 
+  function carouselStep() {
+    return track.firstElementChild ? track.firstElementChild.offsetWidth + 24 : 340;
+  }
+
   document.querySelector(".carousel-arrow.prev").addEventListener("click", function () {
-    track.scrollBy({ left: -340, behavior: "smooth" });
+    track.scrollBy({ left: -carouselStep(), behavior: "smooth" });
   });
   document.querySelector(".carousel-arrow.next").addEventListener("click", function () {
-    track.scrollBy({ left: 340, behavior: "smooth" });
+    track.scrollBy({ left: carouselStep(), behavior: "smooth" });
   });
 
   window.addEventListener("resize", buildDots);
@@ -440,10 +536,15 @@
       state.cart.forEach(function (item) {
         var p = productById(item.id);
         if (!p) return;
+        var imgs = productImages(p);
         var row = document.createElement("div");
         row.className = "cart-item";
         row.innerHTML =
-          '<div class="cart-item-thumb">' + PHOTO_ICON + "</div>" +
+          '<div class="cart-item-thumb' + (imgs.length ? " has-image" : "") + '">' +
+            (imgs.length
+              ? '<img src="' + imgs[0] + '" alt="' + p.name[state.lang] + '">'
+              : PHOTO_ICON) +
+          "</div>" +
           '<div class="cart-item-info">' +
             '<div class="name">' + p.name[state.lang] + "</div>" +
             '<div class="price">' + fmtPrice(p.price) + "</div>" +
@@ -457,7 +558,11 @@
         cartItemsEl.appendChild(row);
       });
     }
-    cartSubtotalEl.textContent = fmtPrice(cartTotal());
+    var total = cartTotal();
+    var isEmpty = !state.cart.length || total <= 0;
+    cartSubtotalEl.textContent = fmtPrice(total);
+    cartCheckoutBtn.disabled = isEmpty;
+    cartCheckoutBtn.setAttribute("aria-disabled", isEmpty ? "true" : "false");
   }
 
   function openCart() {
@@ -503,12 +608,13 @@
       lines.push("• " + item.qty + "x " + p.name[state.lang] + " (" + fmtPrice(p.price) + " " + (state.lang === "es" ? "c/u" : "each") + ")");
     });
     lines.push("");
-    lines.push((state.lang === "es" ? "Total estimado: " : "Estimated total: ") + fmtPrice(cartTotal()));
+    lines.push((state.lang === "es" ? "Subtotal estimado: " : "Estimated subtotal: ") + fmtPrice(cartTotal()));
+    lines.push((state.lang === "es" ? "Pedido desde: " : "Ordered from: ") + SITE_URL);
     return lines.join("\n");
   }
 
   cartCheckoutBtn.addEventListener("click", function () {
-    if (!state.cart.length) return;
+    if (!state.cart.length || cartTotal() <= 0) return;
     var msg = buildWhatsAppOrderMessage();
     window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
   });
@@ -533,16 +639,59 @@
   function openModal(id) {
     var p = productById(id);
     if (!p) return;
+    var imgs = productImages(p);
     modalState.productId = id;
     modalState.qty = 1;
     modalName.textContent = p.name[state.lang];
     modalDesc.textContent = p.desc[state.lang];
-    modalPhoto.innerHTML = PHOTO_ICON + "<span>" + p.photoCaption[state.lang] + "</span>";
+    if (imgs.length) {
+      modalPhoto.classList.add("has-image");
+      var thumbsHtml = "";
+      if (imgs.length > 1) {
+        thumbsHtml =
+          '<div class="modal-thumbs">' +
+            imgs.map(function (src, i) {
+              var label = p.name[state.lang] + " (" + (i + 1) + "/" + imgs.length + ")";
+              return (
+                '<button type="button" class="modal-thumb" data-img-index="' + i + '" aria-current="' + (i === 0 ? "true" : "false") + '" aria-label="' + label + '">' +
+                  '<img src="' + src + '" alt="' + label + '">' +
+                "</button>"
+              );
+            }).join("") +
+          "</div>";
+      }
+      modalPhoto.innerHTML =
+        '<div class="modal-photo-main">' +
+          '<img src="' + imgs[0] + '" alt="' + p.name[state.lang] + '">' +
+        "</div>" +
+        thumbsHtml;
+    } else {
+      modalPhoto.classList.remove("has-image");
+      modalPhoto.innerHTML = PHOTO_ICON + "<span>" + p.photoCaption[state.lang] + "</span>";
+    }
     qtyValueEl.textContent = "1";
     modalPrice.textContent = fmtPrice(p.price);
     modal.classList.add("is-open");
     drawerBackdrop.classList.add("is-open");
   }
+
+  modalPhoto.addEventListener("click", function (e) {
+    var thumb = e.target.closest(".modal-thumb");
+    if (!thumb) return;
+    var idx = Number(thumb.getAttribute("data-img-index"));
+    var p = productById(modalState.productId);
+    if (!p) return;
+    var imgs = productImages(p);
+    if (!imgs[idx]) return;
+    var mainImg = modalPhoto.querySelector(".modal-photo-main img");
+    if (mainImg) {
+      mainImg.src = imgs[idx];
+      mainImg.alt = p.name[state.lang] + " (" + (idx + 1) + "/" + imgs.length + ")";
+    }
+    modalPhoto.querySelectorAll(".modal-thumb").forEach(function (btn, i) {
+      btn.setAttribute("aria-current", i === idx ? "true" : "false");
+    });
+  });
 
   function closeModal() {
     modal.classList.remove("is-open");
@@ -589,13 +738,12 @@
   contactForm.addEventListener("submit", function (e) {
     e.preventDefault();
     var name = document.getElementById("contactName").value.trim();
-    var email = document.getElementById("contactEmail").value.trim();
     var message = document.getElementById("contactMessage").value.trim();
     if (!name || !message) return;
 
     var msg =
       (state.lang === "es" ? "Hola, soy " : "Hi, I'm ") + name + ". " + message +
-      (email ? (state.lang === "es" ? "\n\nMi correo: " : "\n\nMy email: ") + email : "");
+      "\n\n" + (state.lang === "es" ? "Enviado desde: " : "Sent from: ") + SITE_URL;
 
     window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
     contactForm.reset();
@@ -620,6 +768,41 @@
     a.addEventListener("click", function () { mobileNav.classList.remove("is-open"); });
   });
 
+  var siteHeader = document.getElementById("siteHeader");
+  function updateHeaderScroll() {
+    if (!siteHeader) return;
+    siteHeader.classList.toggle("is-scrolled", window.scrollY > 60);
+  }
+  window.addEventListener("scroll", updateHeaderScroll, { passive: true });
+  updateHeaderScroll();
+
+  /* ------------------------------------------------------------------ */
+  /* ScrollReveal                                                        */
+  /* ------------------------------------------------------------------ */
+
+  function initScrollReveal() {
+    if (typeof window.ScrollReveal !== "function") return;
+    var sr = window.ScrollReveal({
+      origin: "bottom",
+      distance: "24px",
+      duration: 700,
+      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+      reset: false
+    });
+    sr.reveal(".hero-copy", { origin: "left", delay: 80 });
+    sr.reveal(".hero-media", { origin: "right", delay: 160 });
+    sr.reveal(".purpose .eyebrow, .purpose h2, .purpose .story-link", { interval: 70 });
+    sr.reveal(".purpose-card", { interval: 100 });
+    sr.reveal("#menu .section-head");
+    sr.reveal("#menu .carousel");
+    sr.reveal("#menu .product-card", { interval: 90, container: track });
+    sr.reveal(".reviews .section-head");
+    sr.reveal("#reviewsGrid .review-card", { interval: 100 });
+    sr.reveal("#contact .contact-copy", { origin: "left" });
+    sr.reveal("#contact .contact-form", { origin: "right", delay: 100 });
+    sr.reveal(".site-footer .footer-grid > div", { interval: 90 });
+  }
+
   /* ------------------------------------------------------------------ */
   /* Init                                                                 */
   /* ------------------------------------------------------------------ */
@@ -628,4 +811,5 @@
   document.getElementById("navToggleIcon").innerHTML = MENU_ICON;
 
   applyTranslations();
+  initScrollReveal();
 })();

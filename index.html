@@ -13,14 +13,29 @@
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#home" class="logo">Janic</a>
+  <div class="top-banner" data-i18n="banner.text">Baked weekly in Greenville · Order via WhatsApp</div>
 
-      <div class="lang-toggle">
-        <button data-lang="en" aria-current="true">EN</button>
-        <span>/</span>
-        <button data-lang="es" aria-current="false">ES</button>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <div class="header-top">
+        <div class="lang-toggle">
+          <button data-lang="en" aria-current="true">EN</button>
+          <span>/</span>
+          <button data-lang="es" aria-current="false">ES</button>
+        </div>
+
+        <a href="#home" class="logo">Janic</a>
+
+        <div class="header-actions">
+          <button class="cart-toggle" id="cartToggle" aria-label="Cart" data-i18n-aria-label="aria.cart">
+            <span id="cartToggleIcon"></span>
+            <span class="cart-count" id="cartCount" hidden>0</span>
+          </button>
+
+          <button class="nav-toggle" id="navToggle" aria-label="Menu" data-i18n-aria-label="aria.menu">
+            <span id="navToggleIcon"></span>
+          </button>
+        </div>
       </div>
 
       <nav class="main-nav">
@@ -28,15 +43,6 @@
         <a href="#purpose" data-i18n="nav.purpose">Our Purpose</a>
         <a href="#menu" data-i18n="nav.menu">Menu</a>
       </nav>
-
-      <button class="cart-toggle" id="cartToggle" aria-label="Cart">
-        <span id="cartToggleIcon"></span>
-        <span class="cart-count" id="cartCount" hidden>0</span>
-      </button>
-
-      <button class="nav-toggle" id="navToggle" aria-label="Menu">
-        <span id="navToggleIcon"></span>
-      </button>
     </div>
 
     <nav class="mobile-nav" id="mobileNav">
@@ -55,17 +61,10 @@
         <div class="hero-copy">
           <p class="eyebrow" data-i18n="hero.eyebrow">Peruvian desserts · hecho en casa</p>
           <h1 data-i18n="hero.title">Dulces peruanos, made slowly and by hand.</h1>
-          <p class="lead" data-i18n="hero.body">
-            Janic is a small kitchen keeping family recipes alive — alfajores, suspiro limeño, mazamorra morada —
-            baked in small batches and delivered the same week.
-          </p>
           <div class="hero-actions">
-            <a href="#contact" class="btn btn-solid" data-i18n="hero.ctaPrimary">Get in touch</a>
-            <a href="#menu" class="btn btn-outline" data-i18n="hero.ctaSecondary">See the menu</a>
+            <a href="#contact" class="hero-link hero-link-primary" data-i18n="hero.ctaPrimary">Get in touch</a>
+            <a href="#menu" class="hero-link hero-link-secondary" data-i18n="hero.ctaSecondary">See the menu</a>
           </div>
-        </div>
-        <div class="hero-media">
-          <img class="hero-photo" src="assets/hero-ingredients.webp" alt="Cacao beans, almonds and fresh mint">
         </div>
       </div>
     </section>
@@ -104,15 +103,15 @@
         <div class="section-head">
           <div>
             <p class="eyebrow" data-i18n="menu.eyebrow">The menu</p>
-            <h2 data-i18n="menu.title">Five things, done properly.</h2>
+            <h2 data-i18n="menu.title">House favorites</h2>
           </div>
           <button class="btn btn-pill" data-i18n="menu.fullMenu">Full menu</button>
         </div>
 
         <div class="carousel">
-          <button class="carousel-arrow prev" aria-label="Previous">‹</button>
+          <button class="carousel-arrow prev" aria-label="Previous" data-i18n-aria-label="aria.prev">‹</button>
           <div class="carousel-track" id="menuTrack"></div>
-          <button class="carousel-arrow next" aria-label="Next">›</button>
+          <button class="carousel-arrow next" aria-label="Next" data-i18n-aria-label="aria.next">›</button>
         </div>
         <div class="carousel-dots" id="menuDots"></div>
       </div>
@@ -155,10 +154,9 @@
 
         <form class="contact-form" id="contactForm">
           <input type="text" id="contactName" data-i18n-placeholder="contact.form.name" placeholder="Your name" required>
-          <input type="email" id="contactEmail" data-i18n-placeholder="contact.form.email" placeholder="Email">
           <textarea id="contactMessage" data-i18n-placeholder="contact.form.message" placeholder="What are you dreaming of?" required></textarea>
           <button type="submit" class="btn btn-solid btn-block" data-i18n="contact.form.submit">Send message</button>
-          <p class="form-note" data-i18n="contact.form.note">Sent straight to us on WhatsApp.</p>
+          <p class="form-note" data-i18n="contact.form.note">Opens WhatsApp with your message ready to send.</p>
         </form>
       </div>
     </section>
@@ -195,10 +193,10 @@
 
   <!-- Cart drawer -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Cart">
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Cart" data-i18n-aria-label="aria.cart">
     <div class="cart-header">
       <h3 data-i18n="cart.title">Your order</h3>
-      <button id="cartClose" aria-label="Close">×</button>
+      <button id="cartClose" aria-label="Close" data-i18n-aria-label="aria.close">×</button>
     </div>
     <div class="cart-items" id="cartItems"></div>
     <div class="cart-footer">
@@ -207,13 +205,14 @@
         <span id="cartSubtotal">$0.00</span>
       </div>
       <button class="btn btn-solid btn-block" id="cartCheckout" data-i18n="cart.checkout">Continue on WhatsApp</button>
+      <p class="cart-note" data-i18n="cart.note">Payment and availability are confirmed via chat.</p>
     </div>
   </aside>
 
   <!-- Product modal -->
   <div class="product-modal" id="productModal">
     <div class="product-modal-inner">
-      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <button class="modal-close" id="modalClose" aria-label="Close" data-i18n-aria-label="aria.close">×</button>
       <div class="modal-photo" id="modalPhoto"></div>
       <div class="modal-body">
         <p class="eyebrow" data-i18n="modal.details">Product details</p>
@@ -221,9 +220,9 @@
         <p class="desc" id="modalDesc"></p>
         <div class="qty-row">
           <div class="qty-stepper">
-            <button id="qtyMinus" aria-label="Decrease">−</button>
+            <button id="qtyMinus" aria-label="Decrease" data-i18n-aria-label="aria.decrease">−</button>
             <span id="qtyValue">1</span>
-            <button id="qtyPlus" aria-label="Increase">+</button>
+            <button id="qtyPlus" aria-label="Increase" data-i18n-aria-label="aria.increase">+</button>
           </div>
           <span class="modal-price" id="modalPrice">$0.00</span>
         </div>
@@ -232,6 +231,7 @@
     </div>
   </div>
 
+  <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
